@@ -79,8 +79,10 @@ Region은 서울(ap-northeast-2)이고, 모든 Resource는 CloudFormation Templa
 |---|---|---|
 | Local | `localhost:5173` | 개발 PC |
 | Staging | `staging.moodfit.8949db.kr` | 운영 중. `main`에 Merge하면 자동 배포 |
-| Production | `moodfit.8949db.kr` | 계획 단계 |
+| Production | `moodfit.8949db.kr` | 2026-10-05 생성, `v3.5.0` 배포. 사람이 Release Tag로 실행하고 승인해야 배포 |
 
 Staging은 Production과 같은 구성(Multi-AZ, Task 2개)으로 만들었습니다. 그래서 비용도 Production 수준으로 듭니다. 포트폴리오 프로젝트라 영상 촬영 뒤 전체를 정리할 계획이고, Template과 Runbook이 남아 있어 다시 만들 수 있습니다.
 
-더 자세한 내용: [AWS Architecture 문서](https://github.com/youneedpython/MoodFit-v3/blob/main/docs/13-AWS-ARCHITECTURE.md), [배포 Runbook](https://github.com/youneedpython/MoodFit-v3/blob/main/docs/18-STAGING-DEPLOYMENT-RUNBOOK.md)
+Production은 Staging과 같은 Template으로 별도 VPC에 만들었습니다. Container Image 저장소(ECR)만 Staging과 함께 씁니다. Staging에서 검증한 Image를 그대로 올리기 위해서입니다.
+
+더 자세한 내용: [Production 배포 Runbook](https://github.com/youneedpython/MoodFit-v3/blob/main/docs/28-PRODUCTION-DEPLOYMENT-RUNBOOK.md), [AWS Architecture 문서](https://github.com/youneedpython/MoodFit-v3/blob/main/docs/13-AWS-ARCHITECTURE.md), [배포 Runbook](https://github.com/youneedpython/MoodFit-v3/blob/main/docs/18-STAGING-DEPLOYMENT-RUNBOOK.md)

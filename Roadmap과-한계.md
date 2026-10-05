@@ -6,10 +6,10 @@
 
 | 순서 | 내용 | 상태 |
 |---|---|---|
-| 1 | 실제 Production 환경(`moodfit.8949db.kr`)과 승인 후 배포 | 계획. 구성과 비용 승인 필요 |
+| 1 | 실제 Production 환경(`moodfit.8949db.kr`)과 승인 후 배포 | 완료(2026-10-05, `v3.5.0`) |
 | 2 | AWS Resource 정리 | 계획. 영상 촬영 뒤 Staging과 Production 모두 |
 
-Production 배포는 Staging과 다르게 자동으로 나가지 않게 할 계획입니다. Staging에서 검증한 것과 **같은 Container Image**를, 사람이 실행하고 승인했을 때만 올립니다.
+Production 배포는 Staging과 다르게 자동으로 나가지 않습니다. Staging에서 검증한 것과 **같은 Container Image**를, 사람이 실행하고 승인했을 때만 올립니다.
 
 정리한 뒤에도 Template, Runbook, 문서, Release, 영상은 남습니다. 다시 만드는 데는 1시간 30분 ~ 2시간 30분 정도로 예상합니다(대부분 DB와 CloudFront가 만들어지기를 기다리는 시간입니다).
 
@@ -45,7 +45,7 @@ Production 배포는 Staging과 다르게 자동으로 나가지 않게 할 계�
 
 ### 운영
 
-- **Production이 아직 없습니다.** 지금까지의 검증은 Staging에서 했습니다.
+- **Production은 체험 계정으로만 확인했습니다.** 소셜 로그인과 AI 문장은 Staging에서만 검증했습니다.
 - **Monitoring은 기본 수준입니다.** Log와 비용 알림만 있고, 지표 Dashboard나 장애 알림은 만들지 않았습니다.
 - **Staging 비용이 Production 수준입니다.** 같은 구성(Multi-AZ, Task 2개, NAT Gateway 2개)으로 만들었기 때문입니다.
 - **탈퇴해도 제공자 쪽 연결은 남습니다.** Google / Kakao의 "앱 연결"을 끊으려면 제공자의 연결 끊기 API를 호출해야 하는데, 만들지 않았습니다.

@@ -56,6 +56,27 @@ GitHub Actions는 OIDC Token을 AWS에 보여 주고 임시 자격 증명을 받
 - 배포 Workflow는 그 경우를 실패로 표시합니다. 화면 Upload는 하지 않습니다.
 - DB Migration(Flyway)은 Application이 시작할 때 적용됩니다. 지금까지의 Migration은 모두 Table이나 Column을 더하는 변경이라 이전 Version과 함께 돌 수 있습니다.
 
+## Production 배포
+
+Production은 자동으로 나가지 않습니다.
+
+```text
+사람이 deploy-production을 Release Tag(예: v3.5.0)로 실행
+  → plan: Tag가 main에 있는지 확인, 그 Tag에 해당하는 Image Commit 찾기
+  → GitHub Environment "production" 승인 대기 (사람)
+  → Staging에서 검증한 Image를 Digest로 지정해 교체 (다시 Build하지 않음)
+  → 교체 확인(최대 10분) → 화면 Upload → Cache 비우기 → Smoke Test
+```
+
+| 항목 | Staging | Production |
+|---|---|---|
+| 시작 | `main` Merge 뒤 자동 | 사람이 Tag를 넣어 실행 |
+| 승인 | 없음 | Environment 승인 필수, 관리자 우회 꺼짐 |
+| Image | 새로 Build | Staging의 것을 그대로 |
+| Rollback | 이전 Commit 재배포 | 이전 Tag로 다시 실행하고 다시 승인 |
+
+첫 배포는 2026-10-05에 `v3.5.0`으로 했고 Smoke Test까지 통과했습니다.
+
 ## 검증의 층
 
 | 층 | 무엇을 확인하나 | 언제 |
