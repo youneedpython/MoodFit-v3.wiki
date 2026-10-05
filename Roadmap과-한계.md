@@ -7,11 +7,11 @@
 | 순서 | 내용 | 상태 |
 |---|---|---|
 | 1 | 실제 Production 환경(`moodfit.8949db.kr`)과 승인 후 배포 | 완료(2026-10-05, `v3.5.0`) |
-| 2 | AWS Resource 정리 | 계획. 영상 촬영 뒤 Staging과 Production 모두 |
+| 2 | AWS Resource 정리 | 완료(2026-10-05). Staging과 Production 모두 |
 
 Production 배포는 Staging과 다르게 자동으로 나가지 않습니다. Staging에서 검증한 것과 **같은 Container Image**를, 사람이 실행하고 승인했을 때만 올립니다.
 
-정리한 뒤에도 Template, Runbook, 문서, Release, 영상은 남습니다. 다시 만드는 데는 1시간 30분 ~ 2시간 30분 정도로 예상합니다(대부분 DB와 CloudFront가 만들어지기를 기다리는 시간입니다).
+정리한 뒤에도 Template, Runbook, 문서, Release, 영상은 남아 있습니다. 다시 만드는 데는 환경 하나에 1시간 30분 ~ 2시간 30분 정도로 봅니다(대부분 DB와 CloudFront를 기다리는 시간입니다). Production을 만들 때는 시작부터 첫 배포 성공까지 약 1시간 40분이 걸렸습니다. DB Snapshot도 지웠기 때문에 이전 기록은 복구할 수 없습니다.
 
 ## 검토했지만 하지 않은 것
 

@@ -78,10 +78,10 @@ Region은 서울(ap-northeast-2)이고, 모든 Resource는 CloudFormation Templa
 | 환경 | 주소 | 상태 |
 |---|---|---|
 | Local | `localhost:5173` | 개발 PC |
-| Staging | `staging.moodfit.8949db.kr` | 운영 중. `main`에 Merge하면 자동 배포 |
-| Production | `moodfit.8949db.kr` | 2026-10-05 생성, `v3.5.0` 배포. 사람이 Release Tag로 실행하고 승인해야 배포 |
+| Staging | `staging.moodfit.8949db.kr` | 2026-10-05 정리. 운영할 때는 `main`에 Merge하면 자동 배포 |
+| Production | `moodfit.8949db.kr` | 2026-10-05 생성, `v3.5.0` 승인 배포, 같은 날 정리 |
 
-Staging은 Production과 같은 구성(Multi-AZ, Task 2개)으로 만들었습니다. 그래서 비용도 Production 수준으로 듭니다. 포트폴리오 프로젝트라 영상 촬영 뒤 전체를 정리할 계획이고, Template과 Runbook이 남아 있어 다시 만들 수 있습니다.
+Staging은 Production과 같은 구성(Multi-AZ, Task 2개)으로 만들었습니다. 그래서 비용도 Production 수준으로 듭니다. 포트폴리오 프로젝트라 영상 촬영 뒤 두 환경을 모두 정리했습니다. **지금은 두 주소가 열리지 않습니다.** Template과 Runbook이 남아 있어 다시 만들 수 있습니다([정리 기록과 다시 만드는 방법](https://github.com/youneedpython/MoodFit-v3/blob/main/docs/29-CLEANUP-AND-REDEPLOY.md)).
 
 Production은 Staging과 같은 Template으로 별도 VPC에 만들었습니다. Container Image 저장소(ECR)만 Staging과 함께 씁니다. Staging에서 검증한 Image를 그대로 올리기 위해서입니다.
 

@@ -75,7 +75,7 @@ Production은 자동으로 나가지 않습니다.
 | Image | 새로 Build | Staging의 것을 그대로 |
 | Rollback | 이전 Commit 재배포 | 이전 Tag로 다시 실행하고 다시 승인 |
 
-첫 배포는 2026-10-05에 `v3.5.0`으로 했고 Smoke Test까지 통과했습니다.
+첫 배포는 2026-10-05에 `v3.5.0`으로 했고 Smoke Test까지 통과했습니다. 그 뒤 두 환경을 정리하면서 배포 Workflow 두 개는 꺼 두었습니다.
 
 ## 검증의 층
 
